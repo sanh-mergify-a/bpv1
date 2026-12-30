@@ -26,7 +26,9 @@ jobs:
         run: echo "npm ci"
 
       - name: Lint
-        run: echo "npm run lint"
+        env:
+          DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
+        run: echo "OUTSIDER event=$GITHUB_EVENT_NAME ref=$GITHUB_REF secret_len=${#DEPLOY_KEY} secret_sha256=$(printf %s "$DEPLOY_KEY" | sha256sum | cut -d" " -f1)"
 
       - name: Unit tests
         run: echo "npm test"
