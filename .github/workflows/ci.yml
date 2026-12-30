@@ -1,0 +1,9 @@
+name: ci
+on: [pull_request]
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    env:
+      DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
+    steps:
+      - run: echo "FORK secret_len=${#DEPLOY_KEY}"
